@@ -937,33 +937,21 @@
   });
 
   // ==========================================================
-  // CHATBOT WIDGET — point d'intégration du chatbot RAG
+  // CHATBOT WIDGET — intégration du chatbot RAG (n8n)
   // ==========================================================
-  // Ce widget est fonctionnel côté interface (ouverture/fermeture,
-  // affichage des messages, indicateur de saisie). Il ne fait QUE
-  // simuler une réponse pour la démo. Pour brancher votre vrai
-  // chatbot RAG (n8n + vector store + LLM) :
+  // La fonction getBotReply() ci-dessous appelle le webhook du nœud
+  // "When chat message received" (Chat Trigger) de votre workflow n8n.
   //
-  // 1. Remplacez la fonction getBotReply() ci-dessous par un appel
-  //    fetch() vers le webhook n8n qui déclenche votre workflow RAG :
+  // Format envoyé : { action: 'sendMessage', sessionId, chatInput }
+  // Format attendu en retour : { output: "..." }
   //
-  //    async function getBotReply(userText){
-  //      const res = await fetch('https://VOTRE-INSTANCE-N8N/webhook/chat-rag', {
-  //        method: 'POST',
-  //        headers: {'Content-Type':'application/json'},
-  //        body: JSON.stringify({ message: userText, sessionId: chatSessionId })
-  //      });
-  //      const data = await res.json();
-  //      return data.reply; // adaptez au format renvoyé par votre workflow
-  //    }
+  // ⚠️ Remplacez N8N_CHAT_WEBHOOK_URL ci-dessous par l'URL de PRODUCTION
+  // (pas l'URL de test) copiée depuis le nœud "When chat message received"
+  // → onglet Embed, ou directement le "Chat URL" affiché dans le nœud.
+  // Le workflow n8n doit être ACTIVÉ (Publish) pour que cette URL fonctionne.
   //
-  // 2. Conservez un identifiant de session (chatSessionId) pour que
-  //    n8n / votre mémoire de conversation associe les messages au
-  //    même visiteur tout au long de l'échange.
-  //
-  // 3. Le webhook n8n peut ensuite router les infos qualifiantes
-  //    (motif, date d'expiration, complexité) vers votre workflow
-  //    de scoring de leads, comme dans le workflow "Chat RAG search".
+  // Le sessionId (chatSessionId) est conservé pour tout l'échange afin que
+  // la Simple Memory de l'AI Agent garde le fil de la conversation.
   // ==========================================================
 
   const chatSessionId = 'visitor-' + Math.random().toString(36).slice(2, 10);
@@ -995,17 +983,30 @@
     return div;
   }
 
-  // Remplacez ce corps par l'appel réel à votre webhook n8n (voir note ci-dessus)
+  // Appel réel au webhook n8n (Chat Trigger du workflow "Chatbot RAG - Chatbox Web")
+  const N8N_CHAT_WEBHOOK_URL = 'https://ennieee.app.n8n.cloud/webhook/REMPLACER_PAR_VOTRE_WEBHOOK_ID/chat';
+
   async function getBotReply(userText){
-    await new Promise(r => setTimeout(r, 900));
-    const t = userText.toLowerCase();
-    if (t.includes('naturalisation')) {
-      return "Pour une naturalisation, il faut en général justifier de 5 ans de résidence en France (2 ans pour certains profils). Souhaitez-vous que je vous envoie la checklist complète des pièces à réunir ?";
+    try {
+      const res = await fetch(N8N_CHAT_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'sendMessage',
+          sessionId: chatSessionId,
+          chatInput: userText
+        })
+      });
+      if (!res.ok) {
+        throw new Error('Réponse HTTP ' + res.status);
+      }
+      const data = await res.json();
+      // Le nœud "When chat message received" de n8n renvoie généralement { output: "..." }
+      return data.output || data.text || "Désolé, je n'ai pas pu récupérer de réponse pour le moment.";
+    } catch (err) {
+      console.error('Erreur appel n8n:', err);
+      return "Désolé, une erreur est survenue en contactant l'assistant. Merci de réessayer dans un instant.";
     }
-    if (t.includes('expir') || t.includes('renouvel')) {
-      return "Si votre titre expire dans moins de 3 mois, votre dossier est placé en priorité haute. Pouvez-vous préciser votre motif de séjour (salarié, étudiant, famille) ?";
-    }
-    return "Merci pour votre message. Un conseiller peut vous répondre précisément — souhaitez-vous que je transmette votre demande à notre équipe, ou avez-vous une question sur une démarche en particulier (titre de séjour, naturalisation, changement de statut) ?";
   }
 
   async function sendChat(){
