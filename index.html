@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Démarches — Vos démarches administratives, accompagnées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1B2A4A;
+    --ink-soft: #33456b;
+    --paper: #F7F3EA;
+    --paper-deep: #EFE8D8;
+    --gold: #B4832E;
+    --gold-soft: #DCC08C;
+    --sage: #4F7A5C;
+    --sage-soft: #E4EDE3;
+    --charcoal: #22262E;
+    --line: rgba(27,42,74,0.14);
+    --white: #FFFDF8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:rgba(247,243,234,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--ink);
+  }
+  .logo .mark{
+    width:30px;height:30px;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.65rem;
+    color:var(--gold);
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--gold);}
+  .nav-cta{
+    background:var(--ink);
+    color:var(--white) !important;
+    padding:10px 20px;
+    border-radius:2px;
+    font-size:0.88rem;
+    font-weight:500;
+    border:1px solid var(--ink);
+    transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:transparent;color:var(--ink) !important;}
+  .nav-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;}
+
+  @media (max-width:820px){
+    .nav-links{
+      position:fixed;
+      top:66px; left:0; right:0;
+      background:var(--paper);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:20px 32px 28px;
+      border-bottom:1px solid var(--line);
+      display:none;
+      gap:16px;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:0.74rem;
+    color:var(--sage);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--sage);
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.08;
+    max-width:15ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  .hero p.lead{
+    margin-top:24px;
+    font-size:1.1rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    padding:14px 26px;
+    font-size:0.94rem;
+    font-weight:500;
+    border-radius:2px;
+    cursor:pointer;
+    border:1px solid var(--ink);
+    transition:all .2s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{background:var(--ink);color:var(--white);}
+  .btn-primary:hover{background:var(--ink-soft);border-color:var(--ink-soft);}
+  .btn-ghost{background:transparent;color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--white);}
+
+  .hero-meta{
+    margin-top:44px;
+    display:flex;
+    gap:34px;
+    flex-wrap:wrap;
+  }
+  .hero-meta div{border-left:2px solid var(--gold-soft);padding-left:14px;}
+  .hero-meta .num{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--ink);}
+  .hero-meta .lbl{font-size:0.78rem;color:var(--ink-soft);}
+
+  /* stamp signature */
+  .stamp-zone{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:420px;
+  }
+  .dossier-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(27,42,74,0.25);
+    width:100%;
+    max-width:340px;
+    padding:30px 26px;
+    position:relative;
+    transform:rotate(-1.4deg);
+  }
+  .dossier-card .tab{
+    position:absolute;
+    top:-14px;left:26px;
+    background:var(--gold);
+    color:var(--white);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.62rem;
+    letter-spacing:0.08em;
+    padding:5px 12px;
+    text-transform:uppercase;
+  }
+  .dossier-card h3{font-size:1.1rem;margin-top:14px;}
+  .dossier-line{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.84rem;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+    color:var(--ink-soft);
+  }
+  .dossier-line span:last-child{color:var(--charcoal);font-weight:500;}
+
+  .stamp{
+    position:absolute;
+    right:-10px;
+    bottom:18px;
+    width:132px;height:132px;
+    animation:stamp-in .7s cubic-bezier(.2,1.4,.4,1) .3s both;
+  }
+  @keyframes stamp-in{
+    0%{transform:scale(2.4) rotate(-18deg);opacity:0;}
+    100%{transform:scale(1) rotate(-12deg);opacity:1;}
+  }
+  .stamp svg{width:100%;height:100%;}
+
+  /* ---------- TRUST BAR ---------- */
+  .trustbar{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .trustbar .wrap{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+  }
+  .trustbar strong{color:var(--ink);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:96px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.4rem);}
+  .section-head p{margin-top:16px;color:var(--ink-soft);font-size:1.02rem;}
+
+  /* ---------- FOLDER TABS (services) ---------- */
+  .folder{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:0;
+  }
+  .folder button{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:14px 22px;
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    border-bottom:none;
+    cursor:pointer;
+    color:var(--ink-soft);
+    position:relative;
+    top:2px;
+  }
+  .folder button.active{
+    background:var(--white);
+    color:var(--ink);
+    border-color:var(--ink);
+    border-bottom:2px solid var(--white);
+  }
+  .folder-panel{
+    background:var(--white);
+    border:1px solid var(--ink);
+    border-top:none;
+    padding:40px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px;
+  }
+  .folder-panel .panel{display:none;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:36px;}
+  .folder-panel .panel.active{display:grid;}
+  .panel h3{font-size:1.35rem;margin-bottom:12px;}
+  .panel p{color:var(--ink-soft);margin-bottom:18px;}
+  .panel ul{list-style:none;}
+  .panel ul li{
+    font-size:0.9rem;
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    gap:10px;
+  }
+  .panel ul li::before{
+    content:"—";
+    color:var(--gold);
+  }
+  .price-box{
+    background:var(--sage-soft);
+    border:1px solid var(--sage);
+    padding:22px;
+    align-self:start;
+  }
+  .price-box .amount{font-family:'Fraunces',serif;font-size:2rem;color:var(--ink);}
+  .price-box .unit{font-size:0.8rem;color:var(--ink-soft);}
+
+  @media (max-width:720px){
+    .folder-panel, .panel.active{grid-template-columns:1fr;}
+  }
+
+  /* ---------- STEPS ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .step{
+    background:var(--paper);
+    padding:32px 26px;
+    position:relative;
+  }
+  .step .code{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;
+    color:var(--gold);
+  }
+  .step h4{font-family:'Fraunces',serif;font-size:1.15rem;margin:12px 0 10px;color:var(--ink);}
+  .step p{font-size:0.86rem;color:var(--ink-soft);}
+  @media (max-width:900px){.steps{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------- CHATBOT PROMO SECTION ---------- */
+  .chat-promo{
+    background:var(--ink);
+    color:var(--white);
+    border-radius:2px;
+  }
+  .chat-promo .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+    padding:80px 32px;
+  }
+  .chat-promo h2{color:var(--white);}
+  .chat-promo p{color:rgba(255,253,248,0.75);margin-top:16px;}
+  .chat-mock{
+    background:var(--white);
+    color:var(--charcoal);
+    border-radius:4px;
+    padding:20px;
+    max-width:380px;
+  }
+  .chat-mock .head{
+    display:flex;align-items:center;gap:10px;
+    padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px;
+  }
+  .chat-mock .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);}
+  .chat-mock .bubble{
+    background:var(--paper-deep);
+    padding:10px 14px;
+    border-radius:10px 10px 10px 2px;
+    font-size:0.85rem;
+    max-width:85%;
+    margin-bottom:10px;
+  }
+  .chat-mock .bubble.user{
+    background:var(--ink);
+    color:var(--white);
+    margin-left:auto;
+    border-radius:10px 10px 2px 10px;
+  }
+  @media (max-width:820px){.chat-promo .wrap{grid-template-columns:1fr;padding:60px 24px;}}
+
+  /* ---------- LEAD FORM ---------- */
+  .lead-section{
+    background:var(--paper-deep);
+  }
+  .lead-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+  }
+  .lead-form{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:36px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .field input, .field select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    font-family:'Work Sans',sans-serif;
+    font-size:0.95rem;
+    color:var(--charcoal);
+  }
+  .field input:focus, .field select:focus{border-color:var(--gold);}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .lead-form .btn{width:100%;justify-content:center;margin-top:6px;}
+  .disclaimer-note{
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    margin-top:16px;
+    line-height:1.5;
+  }
+  .form-success{
+    display:none;
+    background:var(--sage-soft);
+    border:1px solid var(--sage);
+    padding:18px;
+    font-size:0.9rem;
+    color:var(--ink);
+  }
+  @media (max-width:900px){.lead-grid{grid-template-columns:1fr;}.row-2{grid-template-columns:1fr;}}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:56px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+  }
+  footer p{font-size:0.8rem;color:var(--ink-soft);max-width:52ch;}
+  .footer-legal{
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:0.74rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- CHATBOT WIDGET ---------- */
+  #chat-toggle{
+    position:fixed;
+    bottom:26px; right:26px;
+    z-index:60;
+    width:60px;height:60px;
+    border-radius:50%;
+    background:var(--ink);
+    border:none;
+    cursor:pointer;
+    box-shadow:0 12px 30px -10px rgba(27,42,74,0.5);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s;
+  }
+  #chat-toggle:hover{transform:scale(1.06);}
+  #chat-toggle svg{width:26px;height:26px;}
+
+  #chat-panel{
+    position:fixed;
+    bottom:100px; right:26px;
+    z-index:60;
+    width:360px;
+    max-width:calc(100vw - 40px);
+    height:480px;
+    max-height:calc(100vh - 140px);
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 30px 70px -20px rgba(27,42,74,0.35);
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform:translateY(16px) scale(0.98);
+    pointer-events:none;
+    transition:opacity .22s, transform .22s;
+  }
+  #chat-panel.open{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+  }
+  .chat-head{
+    background:var(--ink);
+    color:var(--white);
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .chat-head .who{display:flex;align-items:center;gap:10px;}
+  .chat-head .avatar{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:0.85rem;
+  }
+  .chat-head .name{font-size:0.88rem;font-weight:500;}
+  .chat-head .status{font-size:0.7rem;color:var(--sage-soft);display:flex;align-items:center;gap:5px;}
+  .chat-head .status::before{content:"";width:6px;height:6px;border-radius:50%;background:#7BC48F;}
+  .chat-head button{background:none;border:none;color:var(--white);font-size:1.1rem;cursor:pointer;}
+
+  .chat-body{
+    flex:1;
+    overflow-y:auto;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background:var(--paper);
+  }
+  .msg{
+    max-width:82%;
+    padding:10px 13px;
+    border-radius:10px 10px 10px 2px;
+    background:var(--white);
+    border:1px solid var(--line);
+    font-size:0.87rem;
+    line-height:1.45;
+  }
+  .msg.bot .msg-note{
+    display:block;
+    margin-top:4px;
+    font-size:0.68rem;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .msg.user{
+    align-self:flex-end;
+    background:var(--ink);
+    color:var(--white);
+    border-color:var(--ink);
+    border-radius:10px 10px 2px 10px;
+  }
+  .msg.typing{
+    display:flex;gap:4px;padding:12px 14px;
+  }
+  .msg.typing span{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--ink-soft);
+    animation:blink 1.2s infinite ease-in-out;
+  }
+  .msg.typing span:nth-child(2){animation-delay:.2s;}
+  .msg.typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes blink{0%,80%,100%{opacity:.25;}40%{opacity:1;}}
+
+  .chat-input{
+    display:flex;
+    gap:8px;
+    padding:12px;
+    border-top:1px solid var(--line);
+    background:var(--white);
+  }
+  .chat-input input{
+    flex:1;
+    border:1px solid var(--line);
+    padding:10px 12px;
+    font-family:'Work Sans',sans-serif;
+    font-size:0.86rem;
+    background:var(--paper);
+  }
+  .chat-input button{
+    background:var(--ink);
+    color:var(--white);
+    border:none;
+    width:40px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chat-disclaimer{
+    font-size:0.66rem;
+    color:var(--ink-soft);
+    padding:8px 14px 12px;
+    background:var(--white);
+    border-top:1px solid var(--line);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo"><span class="mark">HD</span> Horizon Démarches</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#assistant">Assistant IA</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Parler à un conseiller</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow mono">Accompagnement administratif — France</div>
+      <h1>Vos démarches, <em>enfin</em> claires.</h1>
+      <p class="lead">Titre de séjour, naturalisation, changement de statut : Horizon Démarches accompagne les résidents étrangers en France à chaque étape, avec un conseiller humain et un assistant disponible à toute heure pour répondre à vos questions.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Démarrer mon dossier</a>
+        <a href="#assistant" class="btn btn-ghost">Poser une question à l'assistant</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="num">17</div><div class="lbl">thématiques couvertes</div></div>
+        <div><div class="num">25–60€</div><div class="lbl">HT / heure de conseil</div></div>
+        <div><div class="num">24/7</div><div class="lbl">assistant de première réponse</div></div>
+      </div>
+    </div>
+    <div class="stamp-zone">
+      <div class="dossier-card">
+        <span class="tab mono">Dossier n°0472</span>
+        <h3>Titre de séjour — Renouvellement</h3>
+        <div class="dossier-line"><span>Motif</span><span>Salarié</span></div>
+        <div class="dossier-line"><span>Expiration</span><span>14/09/2026</span></div>
+        <div class="dossier-line"><span>Priorité</span><span>Normale</span></div>
+        <div class="dossier-line"><span>Pièces requises</span><span>6 documents</span></div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="62" fill="none" stroke="#4F7A5C" stroke-width="2.5"/>
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#4F7A5C" stroke-width="1"/>
+            <path id="stampCircle" d="M 70,18 A 52,52 0 1 1 69.9,18" fill="none"/>
+            <text font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#4F7A5C" letter-spacing="2.5">
+              <textPath href="#stampCircle" startOffset="2">
+                DOSSIER · VÉRIFIÉ · HORIZON ·
+              </textPath>
+            </text>
+            <text x="70" y="66" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#4F7A5C" font-weight="600">CHECKLIST</text>
+            <text x="70" y="84" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#4F7A5C" font-weight="600">COMPLÈTE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <div class="wrap">
+    <span>Sources de référence : <strong>service-public.fr</strong>, <strong>CESEDA</strong> (Légifrance), <strong>ANEF</strong></span>
+    <span>Conseillers formés aux procédures <strong>préfectorales</strong> à jour de la réforme de janvier 2026</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">Nos accompagnements</div>
+      <h2>Trois dossiers, une seule adresse</h2>
+      <p>Chaque situation administrative a ses propres pièces, délais et interlocuteurs. Choisissez votre dossier ci-dessous pour voir ce qui vous concerne.</p>
+    </div>
+
+    <div class="folder" role="tablist" aria-label="Types de démarches">
+      <button class="active" data-tab="sejour" role="tab" aria-selected="true">01 · Titre de séjour</button>
+      <button data-tab="natio" role="tab" aria-selected="false">02 · Naturalisation</button>
+      <button data-tab="statut" role="tab" aria-selected="false">03 · Changement de statut</button>
+    </div>
+    <div class="folder-panel">
+      <div class="panel active" id="panel-sejour">
+        <div>
+          <h3>Titre de séjour</h3>
+          <p>Primo-demande ou renouvellement, nous préparons votre dossier préfectoral et anticipons les délais d'expiration.</p>
+          <ul>
+            <li>Checklist des pièces justificatives selon votre motif (salarié, étudiant, famille)</li>
+            <li>Suivi des délais ANEF et alertes avant expiration</li>
+            <li>Préparation aux rendez-vous en préfecture</li>
+          </ul>
+        </div>
+        <div class="price-box">
+          <div class="amount">38–50€</div>
+          <div class="unit">HT / heure de conseil, selon complexité</div>
+        </div>
+      </div>
+      <div class="panel" id="panel-natio">
+        <div>
+          <h3>Naturalisation</h3>
+          <p>Constitution du dossier de naturalisation par décret : conditions de recevabilité, pièces, entretien d'assimilation.</p>
+          <ul>
+            <li>Vérification des conditions de résidence et d'intégration</li>
+            <li>Préparation à l'entretien avec l'agent instructeur</li>
+            <li>Relecture complète du dossier avant dépôt</li>
+          </ul>
+        </div>
+        <div class="price-box">
+          <div class="amount">38–50€</div>
+          <div class="unit">HT / heure de conseil, selon complexité</div>
+        </div>
+      </div>
+      <div class="panel" id="panel-statut">
+        <div>
+          <h3>Changement de statut</h3>
+          <p>Passage étudiant → salarié, création d'entreprise, ou régularisation : nous cadrons la stratégie la plus sûre.</p>
+          <ul>
+            <li>Accompagnement à l'immatriculation d'entreprise (Guichet Unique / INPI)</li>
+            <li>Analyse des risques liés à un refus antérieur ou un accord bilatéral</li>
+            <li>Coordination avec URSSAF, CFE et préfecture</li>
+          </ul>
+        </div>
+        <div class="price-box">
+          <div class="amount">70–100€</div>
+          <div class="unit">accompagnement à l'immatriculation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" style="background:var(--paper-deep);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">Le parcours</div>
+      <h2>Comment se déroule votre accompagnement</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="code mono">Étape A</div>
+        <h4>Vous décrivez votre situation</h4>
+        <p>À l'assistant ou à un conseiller : motif, titre actuel, date d'expiration.</p>
+      </div>
+      <div class="step">
+        <div class="code mono">Étape B</div>
+        <h4>Nous évaluons l'urgence</h4>
+        <p>Priorité haute si expiration proche ou dossier complexe (refus antérieur, accord bilatéral).</p>
+      </div>
+      <div class="step">
+        <div class="code mono">Étape C</div>
+        <h4>Vous recevez votre checklist</h4>
+        <p>Liste précise des pièces à réunir, par email, adaptée à votre motif.</p>
+      </div>
+      <div class="step">
+        <div class="code mono">Étape D</div>
+        <h4>Un conseiller prend le relais</h4>
+        <p>Pour les dossiers complexes, notification immédiate à notre équipe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assistant" class="chat-promo">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow mono" style="color:#DCC08C;">Assistant Horizon</div>
+      <h2>Une première réponse, à toute heure</h2>
+      <p>Notre assistant s'appuie sur service-public.fr, le CESEDA et les procédures ANEF pour répondre à vos questions générales et préparer votre dossier avant même votre premier échange avec un conseiller.</p>
+      <p style="margin-top:14px;font-size:0.8rem;color:#DCC08C;">Information générale — ne remplace pas un avis juridique personnalisé.</p>
+      <a href="#" class="btn btn-primary" style="margin-top:26px;background:var(--gold);border-color:var(--gold);" onclick="openChat();return false;">Ouvrir l'assistant</a>
+    </div>
+    <div class="chat-mock">
+      <div class="head">
+        <span class="dot"></span>
+        <span style="font-size:0.82rem;font-weight:500;">Assistant Horizon — en ligne</span>
+      </div>
+      <div class="bubble user">Ma carte de séjour salarié expire dans 2 mois, que dois-je faire ?</div>
+      <div class="bubble">Un renouvellement classique demande en général 6 documents. Vu votre délai, je vous place en priorité haute et je vous envoie la checklist complète.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="lead-section">
+  <div class="wrap lead-grid">
+    <div>
+      <div class="eyebrow mono">Prendre contact</div>
+      <h2>Décrivez votre dossier</h2>
+      <p style="margin-top:16px;color:var(--ink-soft);">Trois questions suffisent pour que nous évaluions la priorité de votre dossier et vous envoyions la checklist adaptée.</p>
+      <div class="hero-meta" style="margin-top:36px;">
+        <div><div class="num">48h</div><div class="lbl">délai de première réponse</div></div>
+        <div><div class="num">6</div><div class="lbl">membres de l'équipe</div></div>
+      </div>
+    </div>
+    <div>
+      <form class="lead-form" id="leadForm">
+        <div class="row-2">
+          <div class="field">
+            <label for="fname">Prénom</label>
+            <input type="text" id="fname" name="fname" required>
+          </div>
+          <div class="field">
+            <label for="lname">Nom</label>
+            <input type="text" id="lname" name="lname" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="motif">Motif de votre demande</label>
+          <select id="motif" name="motif" required>
+            <option value="">Sélectionnez un motif</option>
+            <option>Titre de séjour — première demande</option>
+            <option>Titre de séjour — renouvellement</option>
+            <option>Naturalisation</option>
+            <option>Changement de statut</option>
+            <option>Autre démarche</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expiration">Date d'expiration de votre titre actuel (si applicable)</label>
+          <input type="date" id="expiration" name="expiration">
+        </div>
+        <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+        <p class="disclaimer-note">Ces informations nous permettent d'évaluer la priorité de votre dossier. Elles ne constituent pas une démarche officielle auprès de la préfecture. Horizon Démarches fournit une information générale et un accompagnement ; elle ne remplace pas un avis juridique personnalisé.</p>
+        <div class="form-success" id="formSuccess">Merci — votre demande a été enregistrée. Un conseiller vous répond sous 48h.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="logo"><span class="mark">HD</span> Horizon Démarches</div>
+      <p>Horizon Démarches est une agence fictive créée dans un cadre pédagogique, illustrant un écosystème marketing automatisé par IA générative (chatbot RAG, agents de contenu, workflows n8n).</p>
+    </div>
+    <div class="footer-legal">
+      Information générale — ne remplace pas un avis juridique personnalisé. Sources indicatives : service-public.fr, CESEDA (Légifrance), ANEF.
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CHATBOT WIDGET ================= -->
+<button id="chat-toggle" aria-label="Ouvrir l'assistant Horizon" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#F7F3EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 2V11.5A8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5Z"></path>
+  </svg>
+</button>
+
+<div id="chat-panel" role="dialog" aria-label="Assistant Horizon">
+  <div class="chat-head">
+    <div class="who">
+      <div class="avatar">H</div>
+      <div>
+        <div class="name">Assistant Horizon</div>
+        <div class="status">En ligne</div>
+      </div>
+    </div>
+    <button onclick="toggleChat()" aria-label="Fermer">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Bonjour, je suis l'assistant Horizon Démarches. Décrivez-moi votre situation (motif, titre actuel, date d'expiration) et je vous oriente.
+      <span class="msg-note">Information générale — ne remplace pas un avis juridique</span>
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Écrivez votre question…" onkeydown="if(event.key==='Enter')sendChat();">
+    <button onclick="sendChat()" aria-label="Envoyer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F3EA" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+    </button>
+  </div>
+  <div class="chat-disclaimer">Réponses générées automatiquement à partir de sources publiques (service-public.fr, CESEDA, ANEF). Ne remplace pas un avis juridique personnalisé.</div>
+</div>
+
+<script>
+  // ---------- Nav mobile ----------
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // ---------- Folder tabs ----------
+  const tabButtons = document.querySelectorAll('.folder button');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.folder-panel .panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---------- Lead form (demo only — no backend wired here) ----------
+  document.getElementById('leadForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    // TODO: remplacer par l'appel à votre webhook n8n de qualification de leads
+    // fetch('https://VOTRE-INSTANCE-N8N/webhook/leads', { method:'POST', body: new FormData(this) })
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+  });
+
+  // ==========================================================
+  // CHATBOT WIDGET — point d'intégration du chatbot RAG
+  // ==========================================================
+  // Ce widget est fonctionnel côté interface (ouverture/fermeture,
+  // affichage des messages, indicateur de saisie). Il ne fait QUE
+  // simuler une réponse pour la démo. Pour brancher votre vrai
+  // chatbot RAG (n8n + vector store + LLM) :
+  //
+  // 1. Remplacez la fonction getBotReply() ci-dessous par un appel
+  //    fetch() vers le webhook n8n qui déclenche votre workflow RAG :
+  //
+  //    async function getBotReply(userText){
+  //      const res = await fetch('https://VOTRE-INSTANCE-N8N/webhook/chat-rag', {
+  //        method: 'POST',
+  //        headers: {'Content-Type':'application/json'},
+  //        body: JSON.stringify({ message: userText, sessionId: chatSessionId })
+  //      });
+  //      const data = await res.json();
+  //      return data.reply; // adaptez au format renvoyé par votre workflow
+  //    }
+  //
+  // 2. Conservez un identifiant de session (chatSessionId) pour que
+  //    n8n / votre mémoire de conversation associe les messages au
+  //    même visiteur tout au long de l'échange.
+  //
+  // 3. Le webhook n8n peut ensuite router les infos qualifiantes
+  //    (motif, date d'expiration, complexité) vers votre workflow
+  //    de scoring de leads, comme dans le workflow "Chat RAG search".
+  // ==========================================================
+
+  const chatSessionId = 'visitor-' + Math.random().toString(36).slice(2, 10);
+
+  function toggleChat(){
+    document.getElementById('chat-panel').classList.toggle('open');
+  }
+  function openChat(){
+    document.getElementById('chat-panel').classList.add('open');
+  }
+
+  function appendMessage(text, who){
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.textContent = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    return div;
+  }
+
+  function appendTyping(){
+    const body = document.getElementById('chatBody');
+    const div = document.createElement('div');
+    div.className = 'msg bot typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+    return div;
+  }
+
+  // Remplacez ce corps par l'appel réel à votre webhook n8n (voir note ci-dessus)
+  async function getBotReply(userText){
+    await new Promise(r => setTimeout(r, 900));
+    const t = userText.toLowerCase();
+    if (t.includes('naturalisation')) {
+      return "Pour une naturalisation, il faut en général justifier de 5 ans de résidence en France (2 ans pour certains profils). Souhaitez-vous que je vous envoie la checklist complète des pièces à réunir ?";
+    }
+    if (t.includes('expir') || t.includes('renouvel')) {
+      return "Si votre titre expire dans moins de 3 mois, votre dossier est placé en priorité haute. Pouvez-vous préciser votre motif de séjour (salarié, étudiant, famille) ?";
+    }
+    return "Merci pour votre message. Un conseiller peut vous répondre précisément — souhaitez-vous que je transmette votre demande à notre équipe, ou avez-vous une question sur une démarche en particulier (titre de séjour, naturalisation, changement de statut) ?";
+  }
+
+  async function sendChat(){
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    appendMessage(text, 'user');
+    input.value = '';
+    const typingEl = appendTyping();
+    const reply = await getBotReply(text);
+    typingEl.remove();
+    appendMessage(reply, 'bot');
+  }
+</script>
+
+</body>
+</html>
